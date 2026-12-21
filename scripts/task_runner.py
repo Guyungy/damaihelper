@@ -1,5 +1,5 @@
 # coding: utf-8
-"""Web 和 CLI 的本地流程演练。所有场次提示均为模拟，不产生订单。"""
+"""Web 和 CLI 的抢票任务。默认演练，实机选票后交由用户下单。"""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
+from .live_ticket import run_live, validate, Handoff
 from .config_manager import load_config, resolve_ticket_params
 from .log_store import LogStore, store as global_store
 
@@ -69,13 +70,15 @@ class TaskRunner:
             return {"status": "stopping", "task_id": handle.task_id}
 
     def start_ticket(self, config: Optional[Dict[str, Any]] = None, dry_run: bool = True) -> Dict[str, Any]:
-        if dry_run is not True:
-            return {"status": "error", "code": "simulation_only", "message": "仅支持本地演练，不会提交订单"}
-        if self.is_busy():
-            return {"status": "error", "message": "已有任务在运行", "code": "busy"}
-
+        if type(dry_run) is not bool:
+            return {"status":"error", "code":"invalid_mode", "message":"dry_run 必须是布尔值"}
         cfg = config if config is not None else load_config()
-        params = resolve_ticket_params(cfg)
+        try:
+            params = resolve_ticket_params(cfg)
+            if not dry_run:
+                validate(params)
+        except (ValueError, TypeError, AttributeError, OverflowError) as exc:
+            return {"status":"error", "code":"invalid_ticket", "message":str(exc)}
         if not params.get("event_url"):
             return {"status": "error", "message": "目标演出链接为空", "code": "missing_event_url"}
 
@@ -89,9 +92,11 @@ class TaskRunner:
         )
         handle = TaskHandle(task_id=task_id, task_type="ticket", thread=thread, stop_event=stop_event)
         with self._lock:
+            if self.is_busy():
+                return {"status":"error", "message":"已有任务在运行", "code":"busy"}
             self._current = handle
             self.store.reset(task_type="ticket", task_id=task_id)
-        thread.start()
+            thread.start()
         return {"status": "started", "task_id": task_id, "dry_run": dry_run}
 
     def start_dependency_install(self, packages: Optional[List[str]] = None) -> Dict[str, Any]:
@@ -116,9 +121,11 @@ class TaskRunner:
         )
         handle = TaskHandle(task_id=task_id, task_type="dependency", thread=thread, stop_event=stop_event)
         with self._lock:
+            if self.is_busy():
+                return {"status":"error", "message":"已有任务在运行", "code":"busy"}
             self._current = handle
             self.store.reset(task_type="dependency", task_id=task_id)
-        thread.start()
+            thread.start()
         return {"status": "started", "task_id": task_id, "packages": pkgs}
 
     # ------------------------------------------------------------------
@@ -164,7 +171,7 @@ class TaskRunner:
             FlowStep(10, "SYSTEM", "本地演练开始，不登录、不访问票务平台、不生成订单"),
             FlowStep(30, "INFO", f"计划人数 {count}，请核对公告中的每单限购数量"),
             FlowStep(55, "INFO", f"场次偏好序号 {params['session_priorities']}，请以官方场次为准"),
-            FlowStep(75, "INFO", "练习选择票档，请确认总预算与备选区域"),
+            FlowStep(75, "INFO", f"票档顺序 {params['ticket_prices'] or params['price_range']}，预算 {params['budget'] or '未设置'}"),
             FlowStep(90, "INFO", "练习核对开票时间和实名规则"),
         ]
 
@@ -172,6 +179,15 @@ class TaskRunner:
         self, task_id: str, params: Dict[str, Any], dry_run: bool, stop_event: threading.Event
     ) -> None:
         try:
+            if not dry_run:
+                def report(percent, msg):
+                    self._log("INFO", msg)
+                    self._progress(percent, msg)
+                message = run_live(params, stop_event, report)
+                if stop_event.is_set():
+                    return self._finish_stopped()
+                self._log("SYSTEM", message)
+                return self._finish_completed(message)
             for step in self._build_ticket_steps(params):
                 if self._stopped(stop_event):
                     self._finish_stopped()
@@ -183,6 +199,11 @@ class TaskRunner:
                     return
             self._finish_completed("演练完成，未生成订单")
             self._log("SYSTEM", f"演练 {task_id} 已完成，未生成订单")
+        except InterruptedError:
+            self._finish_stopped()
+        except Handoff as exc:
+            self._log("WARNING", str(exc))
+            self.store.set_status("stopped", str(exc))
         except Exception as exc:
             self._finish_error(exc)
 

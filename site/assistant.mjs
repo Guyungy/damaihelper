@@ -1,5 +1,5 @@
 // The public website never probes localhost or asks for keys.
-if(location.hostname==='127.0.0.1'&&location.pathname==='/'){
+if(location.hostname==='127.0.0.1'&&location.pathname==='/planner.html'){
   discover().catch(()=>{})
 }
 async function discover(){

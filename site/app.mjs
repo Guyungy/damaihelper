@@ -88,6 +88,7 @@ function update(reset=true){
   $('confirm').disabled=dirty||reading
   $('export').disabled=$('save').disabled=!!issue
   $('copy').disabled=!!issue||!price
+  $('transfer').disabled=!!issue||!price||n>20||over
   $('status').textContent=issue||'开票前 30 分钟和 5 分钟各提醒一次。'
   const same=history.find(r=>r.title===title&&r.show===show&&r.sale===sale)
   const previous=history.some(r=>r.id===record?.id)?undefined:record?.id
@@ -216,3 +217,12 @@ try{
 }catch{/* storage is optional */}
 listing()
 restore(sample)
+$('transfer').onclick=()=>{
+  try{
+    sessionStorage.setItem('ticket-input',JSON.stringify({
+      title:$('title').value,sale:$('sale').value,count:$('count').valueAsNumber,
+      price:record?.price,rates:prices($('rates').value),limit:Number($('cap').value),budget:$('budget').valueAsNumber
+    }))
+    location.href='./#import'
+  }catch{$('status').textContent='无法临时保存参数，请手动填写。'}
+}

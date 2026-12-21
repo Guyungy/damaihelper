@@ -85,7 +85,7 @@ export default function App() {
           items={[
             { key: 'dashboard', icon: <DashboardOutlined />, label: '总览' },
             { key: 'config', icon: <SettingOutlined />, label: '配置中心' },
-            { key: 'task', icon: <RocketOutlined />, label: '本地演练' },
+            { key: 'task', icon: <RocketOutlined />, label: '抢票任务' },
             { key: 'ai', icon: <ExperimentOutlined />, label: 'YOLO / CUDA' },
           ]}
         />
