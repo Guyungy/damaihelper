@@ -22,7 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="DamaiHelper 逻辑层 CLI")
     parser.add_argument("--config", default=None, help="配置文件路径")
     parser.add_argument("--dry-run", action="store_true", default=True, help="仅跑逻辑，不启动真浏览器")
-    parser.add_argument("--real", action="store_true", help="关闭 dry-run（仍不保证能真实抢票）")
+    parser.add_argument("--real", action="store_true", help="已停用，仅支持本地演练")
     parser.add_argument("--schedule", action="store_true", help="仅注册定时任务并打印计划")
     parser.add_argument("--accounts", action="store_true", help="执行多账户逻辑流程")
     return parser
@@ -30,9 +30,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
+    if args.real:
+        print("仅支持本地演练，未提交订单。", file=sys.stderr)
+        return 2
     config = load_config(args.config)
     params = resolve_ticket_params(config)
-    dry_run = not args.real
+    dry_run = True
 
     print("=== DamaiHelper CLI ===")
     print(f"platform={params['platform']} event={params['event_url']}")

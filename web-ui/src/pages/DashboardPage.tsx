@@ -131,8 +131,9 @@ export default function DashboardPage({ onNavigate }: Props) {
         <Col xs={24} lg={10}>
           <Card title="快捷入口">
             <Space direction="vertical" style={{ width: '100%' }} size="middle">
+              <Button block href="https://guyungy.github.io/damaihelper/" target="_blank" rel="noopener noreferrer">识读海报与导出开票日历 ↗</Button>
               <Button type="primary" block icon={<RocketOutlined />} onClick={() => onNavigate('task')}>
-                启动任务编排
+                本地流程演练
               </Button>
               <Button block icon={<SettingOutlined />} onClick={() => onNavigate('config')}>
                 编辑配置

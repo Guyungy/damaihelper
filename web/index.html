@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>🎟_ DamaiHelper 全能抢票王 - Web控制端</title>
+  <title>🎟_ DamaiHelper 本地演练 - Web控制端</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DamaiHelper 多平台演出抢票自动化脚本网页版控制中心">
 
@@ -1195,7 +1195,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
     <div class="logo-container">
       <span class="logo-icon">🎟️</span>
       <div class="logo-text">
-        <h1>DamaiHelper 全能抢票王</h1>
+        <h1>DamaiHelper 本地演练</h1>
         <p>Enterprise Edition Control Center v2.5.0</p>
       </div>
     </div>
@@ -1205,7 +1205,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       <div class="stat-badge-mini" style="border-color: var(--success); color: var(--success);">
         <span
           style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--success); animation: pulse 2s infinite;"></span>
-        风控健康度: 99.8% [极佳]
+        模拟环境 · 不登录、不下单
       </div>
       <div class="stat-badge-mini" style="color: var(--accent-purple);">
         ⚡ 延迟: 11.2ms [专线]
@@ -2093,7 +2093,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       <div class="switch-container">
         <div class="switch-label-group">
           <span class="switch-title">启用自动秒杀下单</span>
-          <span class="input-desc">开启将在到达开售时间或检测到余票时自动提交订单并锁定席位</span>
+          <span class="input-desc">此配置仅用于演练，不提交订单</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="auto_buy_check" checked>
@@ -2102,7 +2102,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       </div>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;">
-        <button id="start-btn" class="btn btn-success" onclick="startTicketingSim()">启动抢票任务</button>
+        <button id="start-btn" class="btn btn-success" onclick="startTicketingSim()">开始本地演练</button>
         <button id="stop-btn" class="btn btn-danger" onclick="stopTicketingSim()" disabled>停止任务</button>
         <button id="retry-btn" class="btn btn-warning" onclick="retryTicketingSim()" disabled>重试任务</button>
       </div>
@@ -2143,7 +2143,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
         <div class="web-screen active" id="screen-idle">
           <div style="font-size:48px; margin-bottom:12px;">🖥️</div>
           <h3 style="font-size:14px; color:#475569; font-weight:600;">浏览器运行画面同步 (已闲置)</h3>
-          <p style="font-size:11px; color:#94a3b8; max-width:260px; margin-top:4px;">启动抢票任务后，此处将高保真同步 Selenium Chrome
+          <p style="font-size:11px; color:#94a3b8; max-width:260px; margin-top:4px;">开始本地演练后，此处将高保真同步 Selenium Chrome
             实机渲染画面与点击点击流</p>
         </div>
 
@@ -2245,7 +2245,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
         <!-- Screen 5: Locked Ticket Modal Preview (Embedded) -->
         <div class="web-screen" id="screen-success-view">
           <div class="success-check-ring">✔</div>
-          <h3 style="font-size:14px; color:var(--success); font-weight:700; margin-top:10px;">抢购席位锁定成功！</h3>
+          <h3 style="font-size:14px; color:var(--success); font-weight:700; margin-top:10px;">演练完成 · 未锁定座位</h3>
           <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">订单编号: DM87654321908 | 席位: 内场A区10排8座</p>
           <div
             style="font-size:11px; font-weight:700; color:#ff6b00; margin-top:10px; padding:6px 14px; background:#fff8f3; border:1px solid rgba(255,107,0,0.15); border-radius:6px;">
@@ -2271,7 +2271,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       </div>
       <div id="terminal-body" class="terminal-body">
         <div class="log-line"><span class="log-time">[12:48:40]</span><span class="level-system">[SYSTEM]</span> 抢票助手
-          Web 控制中心就绪。请配置参数后点击"启动抢票任务"开始运行。</div>
+          Web 控制中心就绪。请配置参数后点击"开始本地演练"开始运行。</div>
       </div>
     </div>
 
@@ -2285,8 +2285,8 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
 
     <div class="success-receipt-box" style="z-index: 101;">
       <div class="success-check-ring">✔</div>
-      <h2 style="font-size:18px; color:var(--success); font-weight:700; text-align:center;">🎟️ 抢票成功，订单已锁定！</h2>
-      <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-top:-4px;">系统已为您秒杀锁定成都站内场黄金席位</p>
+      <h2 style="font-size:18px; color:var(--success); font-weight:700; text-align:center;">🎟️ 模拟演练完成，未生成订单</h2>
+      <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-top:-4px;">下方均为演示数据，请勿支付</p>
 
       <!-- Receipt design -->
       <div
@@ -2321,7 +2321,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
 
       <div
         style="font-size:11px; text-align:center; font-weight:700; color:#ff6b00; padding:6px 12px; background:#fff8f3; border:1px solid rgba(255,107,0,0.15); border-radius:6px; width:100%;">
-        支付剩余时间: <span id="payment-timer">14分59秒</span>
+        示例计时: <span id="payment-timer">14分59秒</span>
       </div>
 
       <div style="display:flex; gap:10px; width:100%; margin-top:8px;">
@@ -2332,7 +2332,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
 
   <!-- Footer Section -->
   <footer>
-    <p>DamaiHelper 全能抢票王 Web控制端。前端技术栈：Vanilla HTML5 & CSS3 & ES6。</p>
+    <p>DamaiHelper 本地演练 Web控制端。前端技术栈：Vanilla HTML5 & CSS3 & ES6。</p>
     <p style="margin-top:8px; color: var(--accent-cyan); font-size:12px;">© 2026 Guyungy/damaihelper. Open Source under
       AGPL-3.0 License.</p>
   </footer>
@@ -3382,7 +3382,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       document.getElementById("retry-btn").disabled = (status !== 'completed');
 
       let stateText = "未开始";
-      if (status === 'completed') stateText = "任务完成";
+      if (status === 'completed') stateText = "演练完成，未下单";
       else if (status === 'stopped') {
         stateText = "任务已停止";
         highlightFlowNode("", "idle");
@@ -3492,83 +3492,12 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
     function startCoreTicketingFlow() {
       if (!ticketingActive) return;
 
-      const platform = document.getElementById("account_platform").value;
-      const mobile = document.getElementById("account_mobile").value || "13888888888";
-      const targetUrl = document.getElementById("target_event_url").value;
-      const datePriorities = document.getElementById("target_date_priorities").value || "1";
-      const sessionPriorities = document.getElementById("target_session_priorities").value || "1";
-      const ticketNum = parseInt(document.getElementById("target_tickets").value) || 2;
-      const viewers = document.getElementById("target_viewers").value || "0";
-      const autoBuy = document.getElementById("auto_buy_check").checked;
-      const proxyAddr = document.getElementById("proxy_addr").value;
-      const useAi = document.getElementById("strategy_ai").checked;
-
       const flowSteps = [
-        { progress: 5, level: "INFO", text: `正在连接代理路由服务器: ${proxyAddr || "直连模式 (DIRECT)"}`, action: () => highlightFlowNode("node-fingerprint") },
-        { progress: 10, level: "SYSTEM", text: "已注入 Selenium 隐身防御补丁 (--disable-blink-features=AutomationControlled)", action: () => switchWebdriverScreen("screen-idle", "chrome://newtab/") },
-        { progress: 18, level: "INFO", text: `正在导航并拉取平台 [${platform.toUpperCase()}] 的演出详情页...`, action: () => switchWebdriverScreen("screen-login", "https://passport.damai.cn/login") },
-        { progress: 24, level: "DEBUG", text: `目标购票地址: ${targetUrl}` },
-        { progress: 32, level: "INFO", text: "检查本地 Cookie 缓存 (cookies.pkl) 可用性..." },
-        { progress: 40, level: "SYSTEM", text: `### 扫码登录引导 ### 绑定手机: ${mobile}，请在移动端完成扫码授权...` },
-        {
-          progress: 48, level: "INFO", text: "Cookies 同步成功！已保存至 cookies.pkl", action: () => {
-            switchWebdriverScreen("screen-details", "https://detail.damai.cn/item.htm?id=80456123490");
-            highlightFlowNode("node-mouse");
-          }
-        },
-        { progress: 56, level: "DEBUG", text: "### 载入 Cookie 验证状态成功 ### 正在刷新具体演出页面..." },
-        { progress: 64, level: "INFO", text: `正在解析日历卡片与票档。策略: 优先日期 [${datePriorities}], 优先场次 [${sessionPriorities}]` },
-        {
-          progress: 70, level: "INFO", text: `检测到安全滑块盾保护，AI 神经网络指纹模块介入...`, action: () => {
-            switchWebdriverScreen("screen-captcha", "https://detail.damai.cn/item.htm?id=80456123490");
-            highlightFlowNode("node-captcha");
-            setTimeout(() => {
-              const thumb = document.getElementById('captcha-slider-thumb');
-              const piece = document.getElementById('captcha-puzzle-piece');
-              if (thumb && piece) {
-                thumb.style.transition = 'left 0.8s ease-in-out';
-                piece.style.transition = 'left 0.8s ease-in-out';
-                thumb.style.left = '170px';
-                piece.style.left = '170px';
-              }
-            }, 100);
-          }
-        },
-        {
-          progress: 80, level: "INFO", text: "滑块盾验证突破成功！耗时 240ms。正在加载订单结算页...", action: () => {
-            highlightFlowNode("node-order");
-          }
-        },
-        {
-          progress: 88, level: "INFO", text: `选择购票数: [${ticketNum} 张]。自动勾选实名观演人索引: [${viewers}]`, action: () => {
-            document.getElementById('checkout-qty').textContent = `${ticketNum} 张`;
-            switchWebdriverScreen("screen-checkout", "https://buy.damai.cn/orderconfirm");
-          }
-        },
-        { progress: 95, level: "SYSTEM", text: `准备就绪。正在以极速自动出手 (Auto Strike) 模式提交订单包...` }
+        {progress: 15, level: "SYSTEM", text: "离线演练，不连接任何票务平台。"},
+        {progress: 45, level: "INFO", text: "请核对演出场次与开票时间。"},
+        {progress: 75, level: "INFO", text: "请检查人数、预算和限购规则。"},
+        {progress: 100, level: "SYSTEM", text: "演练完成，未生成订单。"}
       ];
-
-      if (autoBuy) {
-        flowSteps.push(
-          {
-            progress: 100, level: "INFO", text: "🎉 [SUCCESS] 订单提交成功！服务器响应 200 OK。", action: () => {
-              switchWebdriverScreen("screen-success-view", "https://buy.damai.cn/ordersuccess");
-              highlightFlowNode("node-order", "success-node");
-
-              // Trigger WOW Confetti modal overlay
-              setTimeout(() => {
-                document.getElementById('success-modal').classList.add('active');
-                triggerConfetti();
-              }, 1000);
-            }
-          },
-          { progress: 100, level: "SYSTEM", text: "🎟️ 抢票成功！已为您锁定该场次座位，请在规定时间内前往平台完成付款！" }
-        );
-      } else {
-        flowSteps.push(
-          { progress: 100, level: "WARNING", text: "[INFO] 未启用自动下单。仅执行自动化选座, 请在弹出的浏览器界面上人工点击'提交订单'完成购买。" }
-        );
-      }
 
       let stepIdx = 0;
       function runNextFlowStep() {
@@ -3579,7 +3508,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
           document.getElementById("start-btn").disabled = false;
           document.getElementById("stop-btn").disabled = true;
           document.getElementById("retry-btn").disabled = false;
-          updateStatusUI("completed", "任务完成");
+          updateStatusUI("completed", "演练完成，未下单");
           updateProgressUI(100);
           return;
         }
@@ -3628,7 +3557,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
     }
 
     function retryTicketingSim() {
-      appendLog("SYSTEM", "重新启动抢票任务调度...", "info");
+      appendLog("SYSTEM", "重新开始本地演练调度...", "info");
       startTicketingSim();
     }
 

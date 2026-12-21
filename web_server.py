@@ -258,7 +258,10 @@ class DashboardHTTPRequestHandler(SimpleHTTPRequestHandler):
             override = body if isinstance(body, dict) and body else None
             dry_run = True
             if isinstance(body, dict) and "dry_run" in body:
-                dry_run = bool(body.get("dry_run"))
+                if body["dry_run"] is not True:
+                    self._json_response(400, {"status": "error", "code": "simulation_only",
+                                              "message": "仅支持本地演练，不会提交订单"})
+                    return
                 # dry_run 不是配置字段，去掉后再决定是否覆盖配置
                 override = {k: v for k, v in body.items() if k != "dry_run"} or None
 
