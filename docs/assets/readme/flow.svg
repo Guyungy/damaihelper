@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="270" viewBox="0 0 1160 270" role="img" aria-label="一份公告如何变成日历提醒">
+<title>一份公告如何变成日历提醒</title><desc>一份公告如何变成日历提醒</desc>
+<g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#776cb2"/></marker></defs>
+<rect width="1160" height="270" rx="22" fill="#f2f1fc"/>
+<g fill="#ffffff" stroke="#d9d5ee" stroke-width="2">
+<rect x="28" y="26" width="240" height="115" rx="14"/>
+<rect x="317" y="26" width="240" height="115" rx="14"/>
+<rect x="606" y="26" width="240" height="115" rx="14"/>
+<rect x="895" y="26" width="237" height="115" rx="14" fill="#352287" stroke="#352287"/></g>
+<g stroke="#776cb2" stroke-width="3" marker-end="url(#arrow)"><path d="M275 84H305"/><path d="M564 84H594"/><path d="M853 84H883"/></g>
+<g text-anchor="middle" fill="#251847" font-size="27" font-weight="700">
+<text x="148" y="74">海报 / 公告</text><text x="437" y="74">识读原文</text><text x="726" y="74">人工核对</text><text x="1013" y="74" fill="#fff">导出日历</text></g>
+<g text-anchor="middle" fill="#554d71" font-size="21">
+<text x="148" y="110">图片或粘贴文字</text><text x="437" y="110">OCR + 字段解析</text><text x="726" y="110">选时间 · 改票档</text><text x="1013" y="110" fill="#edeafb">.ics · 两次提醒</text></g>
+<path d="M437 141V172" stroke="#776cb2" stroke-dasharray="6 4" stroke-width="3"/>
+<rect x="30" y="174" width="1100" height="68" rx="12" fill="#e4dffb"/>
+<text x="580" y="217" fill="#372475" font-size="24" text-anchor="middle" font-weight="600">可选本地模型　/　提取公告原句，标明行号，由你决定采用哪一条</text></g></svg>
