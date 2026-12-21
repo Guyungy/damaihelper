@@ -82,15 +82,16 @@ export default function TaskPage() {
 
   useEffect(() => () => stopPolling(), [])
 
-  const onStart = async () => {
+  const onStart = async (live = false) => {
+    if (live && !window.confirm('使用已保存的大麦配置启动 Chrome 选票？登录、下单与支付由你确认。')) return
     try {
       setLogs([])
       setOffset(0)
       setProgress(0)
       setStatus('running')
       setRunning(true)
-      const res = await startTicket({ dry_run: true })
-      message.success(`本地演练已启动 ${res.task_id || ''}`)
+      const res = await startTicket({ dry_run: !live })
+      message.success(`抢票任务已启动 ${res.task_id || ''}`)
       poll(0)
     } catch (e: any) {
       setRunning(false)
@@ -149,17 +150,20 @@ export default function TaskPage() {
               </Space>
             }
             extra={
-              <Tag color="blue">仅演练 · 不下单</Tag>
+              <Tag color="blue">手动确认订单</Tag>
             }
           >
             <Space wrap style={{ marginBottom: 16 }}>
               <Button
                 type="primary"
                 icon={<PlayCircleOutlined />}
-                onClick={onStart}
+                onClick={() => onStart(true)}
                 disabled={running}
               >
-                开始本地演练
+                启动实机选票
+              </Button>
+              <Button onClick={() => onStart()} disabled={running}>
+                演练
               </Button>
               <Button danger icon={<PauseCircleOutlined />} onClick={onStop} disabled={!running}>
                 停止

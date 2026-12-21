@@ -5,9 +5,9 @@ from scripts.task_runner import TaskRunner
 
 
 class DemoTest(unittest.TestCase):
-    def test_simulation_only(self):
+    def test_invalid_real_config(self):
         runner = TaskRunner(LogStore())
-        self.assertEqual(runner.start_ticket({}, dry_run=False)['code'], 'simulation_only')
+        self.assertEqual(runner.start_ticket({}, dry_run=False)['code'], 'invalid_ticket')
         self.assertFalse(runner.is_busy())
 
     def test_no_real_order_or_account_data(self):

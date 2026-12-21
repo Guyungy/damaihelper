@@ -35,7 +35,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.config_manager import (  # noqa: E402
-    ConfigError,
+    ConfigError, validate_config,
     load_config,
     save_config,
 )
@@ -72,7 +72,7 @@ class DashboardHTTPRequestHandler(SimpleHTTPRequestHandler):
 
     # ---- CORS / helpers -------------------------------------------------
     def _send_cors(self) -> None:
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
@@ -101,6 +101,8 @@ class DashboardHTTPRequestHandler(SimpleHTTPRequestHandler):
 
     # ---- routing --------------------------------------------------------
     def do_GET(self) -> None:  # noqa: N802
+        if self.headers.get("Host") not in {f"{name}:{self.server.server_port}" for name in ("127.0.0.1", "localhost")}:
+            return self._json_response(403, {"message": "请使用本机地址"})
         parsed = urlparse(self.path)
         path = parsed.path if parsed.path != "/" else "/"
         # 规范化：去掉末尾斜杠（根路径除外）
@@ -157,6 +159,10 @@ class DashboardHTTPRequestHandler(SimpleHTTPRequestHandler):
         if not path.startswith("/api/"):
             self._json_response(404, {"status": "error", "message": "not found"})
             return
+        local = {f"{name}:{self.server.server_port}" for name in ("127.0.0.1", "localhost")}
+        origin = self.headers.get("Origin")
+        if self.headers.get("Host") not in local or (origin and origin not in {"http://"+item for item in local}):
+            return self._json_response(403, {"message": "请从本机控制台发起请求"})
         self._handle_api_post(path)
 
     def _handle_api_get(self, path: str, parsed) -> None:
@@ -258,17 +264,15 @@ class DashboardHTTPRequestHandler(SimpleHTTPRequestHandler):
             override = body if isinstance(body, dict) and body else None
             dry_run = True
             if isinstance(body, dict) and "dry_run" in body:
-                if body["dry_run"] is not True:
-                    self._json_response(400, {"status": "error", "code": "simulation_only",
-                                              "message": "仅支持本地演练，不会提交订单"})
-                    return
+                dry_run = body["dry_run"]
+                if type(dry_run) is not bool:
+                    return self._json_response(400, {"message":"dry_run 必须为布尔值"})
                 # dry_run 不是配置字段，去掉后再决定是否覆盖配置
                 override = {k: v for k, v in body.items() if k != "dry_run"} or None
 
             if override:
                 try:
-                    save_config(override)
-                    config = load_config()
+                    config = validate_config(override)
                 except ConfigError as exc:
                     self._json_response(400, {"status": "error", "message": str(exc)})
                     return
@@ -375,7 +379,7 @@ def main() -> None:
     print(f"[*] 绑定端口: {port}")
 
     try:
-        server = ThreadingHTTPServer(("", port), DashboardHTTPRequestHandler)
+        server = ThreadingHTTPServer(("127.0.0.1", port), DashboardHTTPRequestHandler)
     except OSError as exc:
         print(f"\n[!] 无法绑定端口 {port}: {exc}")
         print("[!] 可修改 config/config.json 中 global.dashboard.port，或关闭占用进程。")

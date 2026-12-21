@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 rmSync('_site',{force:true,recursive:true})
 mkdirSync('_site/site/vendor',{recursive:true})
-copyFileSync('index.html','_site/index.html')
+for(const page of ['index.html','planner.html']) copyFileSync(page,'_site/'+page)
 for (const name of readdirSync('site')) {
   if (/\.(css|mjs|svg|png|txt)$/.test(name)) copyFileSync('site/'+name, '_site/site/'+name)
 }

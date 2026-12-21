@@ -2,75 +2,70 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DamaiHelper AI · 读海报、算票价、记开票</title>
-<meta name="description" content="开源演出助手。浏览器本地识读演出海报，核对开票变更，比较多人预算，导出日历，练习模拟选票。无需登录，不代购。">
-<meta name="theme-color" content="#3623ad"><meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="./site/style.css">
+<title>DamaiHelper AI · 大麦抢票助手</title>
+<meta name="description" content="开源 AI 抢票助手。告诉它你想怎么买票，按预算和偏好排列备选票档。下载本地版，定时启动 Chrome 选场次、票价和张数。">
+<meta name="theme-color" content="#f5f6ff"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="./site/desk.css">
 </head>
 <body>
-<header><div class="wrap top">
-  <a class="brand" href="#plan"><i aria-hidden="true"></i>DamaiHelper <small>AI</small></a>
-  <nav><a href="#plan">开票计划</a><a href="#saved">我的日历</a><a href="#lab">模拟选票</a></nav>
-  <a class="star-link" href="https://github.com/Guyungy/damaihelper" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 给 DamaiHelper 点 Star（新窗口）" title="打开仓库，点击 Star 收藏">☆ GitHub Star ↗</a>
+<header><div class="shell bar">
+<a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-16 20 20)"><path fill="#5239eb" d="M3 7h34v9a4 4 0 0 0 0 8v9H3v-9a4 4 0 0 0 0-8Z"/><path stroke="white" stroke-dasharray="3 3" stroke-width="2" d="M27 9v23"/><path fill="white" d="M16 11Q17 19 24 20Q17 21 16 29Q15 21 8 20Q15 19 16 11"/></g></svg>DamaiHelper <span>AI</span></a>
+<nav><a href="#desk">抢票台</a><a href="./planner.html">海报识票</a><a href="#install">本地部署</a></nav>
+<a class="star" href="https://github.com/Guyungy/damaihelper" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.4 7 .9-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-.9Z" fill="#ffcd48" stroke="currentColor" stroke-width="1.5"/></svg> GitHub Star</a>
 </div></header>
-<main class="wrap">
-<section id="plan">
-<div class="intro"><h1>把演出海报变成开票提醒</h1>
-<p>用自己的截图，或试试这场改过开票时间的虚构巡演。无需登录，不连接票务平台。</p></div>
-<div class="desk">
-  <div class="inbox">
-    <div class="row between"><h2>演出公告</h2><button class="plain" id="demo">恢复示例</button></div>
-    <div class="poster" id="poster"><div id="tour">海屿乐团　2027 巡演</div><b>潮汐之后</b><div>上海站　/　04.17</div><small>虚构示例</small></div>
-    <img id="preview" hidden alt="待核对的公告截图">
-    <div class="actions"><button id="upload" class="primary">识读海报</button><button id="paste">粘贴新公告</button><input hidden id="file" type="file" accept="image/png,image/jpeg,image/webp"></div>
-    <p class="muted" id="ocr" role="status">使用本机 AI 文字识别，原图不上传。首次加载约 9 MB。</p>
-    <label for="text">核对原文 · 可追加变更通知</label>
-    <textarea id="text" maxlength="8000" rows="7" placeholder="粘贴公告，建议包含完整年份、开票时间、演出时间和票价。"></textarea>
-    <div class="row between"><button id="read">重新提取</button><small id="readState" role="status"></small></div>
-    <div id="llm"></div>
-    <details><summary>支持哪些格式？</summary><p>支持简体中文、英文及数字的印刷文本。每行写一个字段，例如“开票时间 2027年3月8日 18:00”。默认按北京时间处理。识别不全可以手动修改，未注明年份时请自行补全。海报请裁掉二维码、账号和私人信息。</p></details>
-  </div>
-  <div class="ticket">
-    <div class="row between"><h2>我的开票计划</h2><span class="muted">北京时间</span></div>
-    <div class="notice" id="conflict"><b id="alert"></b><div id="times" class="row"></div></div>
-    <label>演出名称 / 城市<input id="title" maxlength="90" autocomplete="off" placeholder="请填写演出与城市"></label>
-    <div class="pair">
-      <label>开票时间<input id="sale" type="datetime-local" required></label>
-      <label>演出时间<input id="show" type="datetime-local"></label>
-    </div>
-    <div class="pair priceLine">
-      <label>票档（元，空格分隔）<input id="rates" maxlength="140" placeholder="480 680 880"></label>
-      <label>每单限购<input id="cap" type="number" min="1" max="99" placeholder="未知"></label>
-    </div>
-    <div class="pair">
-      <label>人数（含自己）<input id="count" type="number" min="1" max="99" value="2"></label>
-      <label>总预算（元）<input id="budget" type="number" min="0" max="999999" value="1500"></label>
-    </div>
-    <div class="tear"></div>
-    <div aria-live="polite"><h3 id="quote"></h3><p id="summary"></p></div>
-    <div class="row" id="tiers"></div>
-    <p id="warning"></p><p id="policy" class="muted"></p>
-    <label class="check"><input type="checkbox" id="confirm">我已核对原文、日期与票档</label>
-    <div class="actions"><button id="export" class="primary" disabled>导出开票日历</button><button id="save" disabled>保存计划</button><button id="copy" disabled>复制分享</button></div>
-    <p id="status" role="status" class="muted"></p><textarea id="manual" rows="4" aria-label="手动复制计划" readonly hidden></textarea>
-    <div id="thanks" hidden>这份计划有帮助吗？<a class="star-link" href="https://github.com/Guyungy/damaihelper" target="_blank" rel="noopener noreferrer">去 GitHub 点 Star</a></div>
-  </div>
-</div>
+<main class="shell" id="desk">
+<div class="intro"><div><h1>AI 抢票助手</h1><p>说出你的偏好，排好备选票档。开抢时，让本机 Chrome 按顺序选票。</p></div>
+<a class="get" href="#install" id="edition">下载本地版 ↓</a></div>
+<div class="grid">
+<section class="editor">
+<div class="line"><h2>抢票偏好</h2><button class="link" id="reset">恢复示例</button></div>
+<label for="wish" class="sr">用一句话描述你的选票偏好</label>
+<div class="ask"><textarea id="wish" rows="2" maxlength="160">两个人，预算 1500 元。想离舞台近一点。</textarea>
+<div class="line"><span>本机识别偏好</span><button id="infer">✦ 分析偏好</button></div></div>
+<div class="choices" id="modes" aria-label="手动选择策略"></div>
+<p class="hint" id="match" role="status"></p>
+<div id="model" hidden></div><div class="pair"><label>抢几张<input id="count" type="number" value="2" min="1" max="20"></label><label>总预算（元）<input id="money" type="number" value="1500" min="1" max="999999"></label></div>
+<div class="line"><label for="rates">票档（元 / 张）</label><a href="./planner.html">从海报导入 ↗</a></div>
+<input id="rates" value="380 480 680 880" maxlength="60">
+<div class="line"><label for="sessions">场次优先顺序</label><span>按页面序号填写</span></div>
+<input id="sessions" value="1 2" maxlength="32">
 </section>
-<section id="saved">
-<div class="row between"><h2>我的日历</h2><button id="all" disabled>导出全部提醒</button></div>
-<p class="muted">仅保存在本浏览器，按开票顺序排列。日历含提前 30 分钟和 5 分钟的提醒。变更后请核对日历中的旧事件。</p>
-<div id="list"></div>
-</section>
-<section id="lab"><h2>模拟选票</h2>
-<p>与朋友共用 1,500 元买两张票，先选心仪的区域。开票时可能遇到售罄，试试你的备选方案。</p>
+<section class="result">
 <div class="arena">
-<div class="venue"><div>舞台</div><div id="blocks" class="seats"></div><small>虚构场馆示意 · 价格与视野仅供练习</small></div>
-<div class="coach"><h3 id="round" aria-live="polite">先看座位，再开始练习</h3><p id="advice">点击区域，对比两人票价与视角。全程本机模拟，练习成绩不代表真实购票表现。</p><button id="play" class="primary">开始模拟</button><p id="review" role="status"></p></div>
+<div class="line"><h2>票档推演</h2><span class="tag">示意场馆 · 非实时库存</span></div>
+<div id="arena"></div>
+<div id="legend" aria-label="点击票档模拟售罄"></div>
+<p>点击票价模拟售罄，再点恢复</p>
+</div>
+<div class="summary">
+<div class="line"><h2>你的抢票顺序</h2><span id="left"></span></div>
+<div id="order" aria-live="polite"></div>
+<div class="line" id="total"></div>
+<button class="primary" id="create">生成抢票任务</button>
 </div></section>
+</div>
+<section id="log" hidden><h2>本机任务</h2><pre id="events" role="status"></pre><button id="stop" class="link">停止任务</button></section>
+<aside id="status" role="status"></aside>
+<section id="install"><h2>从策略到实机选票</h2>
+<div class="guide"><div><h3>01　生成任务</h3><p>核对张数、场次序号和票价。填入大麦详情页链接与开售时间，下载任务文件。</p></div>
+<div><h3>02　本地启动</h3><p>下载并解压抢票助手，把任务文件放在解压目录。安装 Python 3.10+ 与 Chrome，在目录中运行下方命令。</p></div>
+<div><h3>03　接手确认</h3><p>提前登录，保持电脑唤醒。到点尝试选场次、票档和数量，核对订单并自行付款。遇到验证或页面变化请手动处理。</p></div></div>
+<pre><code>python3 -m pip install "selenium&gt;=4.20,&lt;5"
+python3 scripts/main.py --config task.json --real</code></pre>
+<div class="line tools"><a class="primary" href="https://github.com/Guyungy/damaihelper/releases/tag/ai-ticket-v1">下载抢票助手</a><a href="https://github.com/Guyungy/damaihelper#readme">文档与源码 ↗</a><a href="./planner.html#lab">练习选区 ↗</a></div>
+<details><summary>AI 怎么决定先抢哪一档？</summary><p>浏览器用字符相似度和近邻分类识别高档、中档或低价偏好，数字单独提取。高价仅作距离偏好的近似，实际视野请看主办方座位图。硬性条件以表单为准，排除超预算和你标记售罄的票档。系统无法预测库存或抢票成功率。仅需指定某个价位时，直接修改票档列表。</p></details>
+</section>
 </main>
-<footer class="wrap"><p>DamaiHelper 是独立开源工具，与票务平台无隶属关系。不代购、不代付、不收集账号凭据。价格与规则以官方公告为准。</p>
-<p>喜欢这个项目？打开 <a href="https://github.com/Guyungy/damaihelper" rel="noopener noreferrer" target="_blank">GitHub 仓库</a>，登录后点 Star 收藏。已显示 Starred 就无需再点。</p>
-<div class="row"><a href="https://github.com/Guyungy/damaihelper#readme">使用说明</a><a href="https://github.com/Guyungy/damaihelper/issues">反馈问题</a><a href="https://github.com/Guyungy/damaihelper/blob/main/LICENSE">AGPL-3.0</a><a href="./site/credits.txt">识别组件</a></div></footer>
-<noscript>请启用 JavaScript 后使用识读和预算功能。</noscript>
-<script type="module" src="./site/app.mjs"></script></body></html>
+<dialog id="task" aria-labelledby="tasktitle"><div class="line"><h2 id="tasktitle">核对抢票任务</h2><button class="link" id="close">关闭</button></div>
+<p id="review"></p>
+<label>大麦演出链接<input id="url" type="url" autocomplete="off" placeholder="https://detail.damai.cn/item.htm?id=…"></label>
+<label>日期优先顺序（页面序号）<input id="dates" value="1" maxlength="32"></label>
+<label>开售时间（北京时间，留空立即尝试）<input id="sale" type="datetime-local" step="1"></label>
+<label class="check"><input type="checkbox" id="ack">我已核对日期、场次顺序和金额，按页面序号选择。链接不含登录凭证。</label>
+<p id="feedback" role="alert"></p>
+<button class="primary" id="run" hidden>在 Chrome 启动选票</button><button class="primary" id="save">下载 task.json</button>
+<p id="downloadHint">文件只保存在本机。网页不会启动抢票，下载后请按<a href="#install" id="steps">本地部署说明</a>运行。</p>
+</dialog>
+<footer class="shell">DamaiHelper AI　·　独立开源，与票务平台无隶属关系。请遵守平台规则。<a href="https://github.com/Guyungy/damaihelper/issues">反馈问题</a></footer>
+<noscript>启用 JavaScript 后即可使用抢票台。</noscript>
+<script type="module" src="./site/desk.mjs"></script></body></html>

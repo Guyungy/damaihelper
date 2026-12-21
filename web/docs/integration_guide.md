@@ -7,7 +7,7 @@
 | 前端 | Ant Design 5 + React 18 + Vite（`web-ui/`） |
 | 后端 | Python `web_server.py`（ThreadingHTTPServer + REST） |
 | AI | 本机 CUDA + PyTorch + Ultralytics YOLO（`scripts/yolo_engine.py`） |
-| 编排 | `scripts/task_runner.py` dry-run 逻辑流 |
+| 编排 | `scripts/task_runner.py` 默认演练，可切换到大麦实机选票 |
 
 旧版 `web/index.html` 仍保留；若存在 `web-ui/dist` 则优先提供 Ant Design 面板。
 
@@ -49,7 +49,7 @@ python tools\install_deps.py --skip-torch
 |------|------|------|
 | GET | `/api/health` | 健康检查 |
 | GET/POST | `/api/config` | 配置读写 |
-| POST | `/api/ticket/start` | 仅支持本地演练，dry_run 传 false 将返回 400，不下单 |
+| POST | `/api/ticket/start` | 默认演练，显式传布尔值 `dry_run: false` 启动本机 Chrome 选票，订单由本人确认 |
 | POST | `/api/ticket/stop` | 停止 |
 | GET | `/api/ticket/logs?offset=` | 增量日志 |
 | POST | `/api/dependencies/install` | 依赖逻辑任务 |

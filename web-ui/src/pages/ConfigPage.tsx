@@ -18,7 +18,7 @@ import { SaveOutlined, ReloadOutlined, DownloadOutlined } from '@ant-design/icon
 import { getConfig, saveConfig } from '../api'
 
 function flattenForForm(cfg: any) {
-  const acc = cfg?.accounts?.acc_primary || Object.values(cfg?.accounts || {})[0] || {}
+  const acc = Object.values(cfg?.accounts || {})[0] || {}
   const target = acc.target || {}
   const cred = acc.credentials || {}
   const proxy = acc.proxy || {}
@@ -38,6 +38,8 @@ function flattenForForm(cfg: any) {
     event_url: target.event_url || '',
     date_priorities: (target.priorities?.date || [1]).join(','),
     session_priorities: (target.priorities?.session || [1]).join(','),
+    ticket_prices: (target.priorities?.prices || []).join(','),
+    budget: target.budget || 0,
     tickets: target.tickets || 1,
     viewers: (target.viewers || [0]).join(','),
     proxy_type: proxy.type || 'direct',
@@ -90,10 +92,12 @@ function buildConfigFromForm(values: any, prev: any) {
     target: {
       event_url: values.event_url,
       priorities: {
+        prices: parseList(values.ticket_prices),
         date: parseList(values.date_priorities),
         session: parseList(values.session_priorities),
         price_range: (base.accounts[accId]?.target?.priorities?.price_range) || 'lowest_to_highest',
       },
+      budget: values.budget || 0,
       tickets: values.tickets,
       viewers: parseList(values.viewers),
     },
@@ -223,12 +227,12 @@ export default function ConfigPage() {
               </Form.Item>
             </Col>
             <Col xs={24} md={8}>
-              <Form.Item name="mobile" label="手机号">
+              <Form.Item name="mobile" label="旧版手机号（实机无需填写）">
                 <Input />
               </Form.Item>
             </Col>
             <Col xs={24} md={8}>
-              <Form.Item name="password" label="密码">
+              <Form.Item name="password" label="旧版密码（请勿填写）">
                 <Input.Password />
               </Form.Item>
             </Col>
@@ -239,6 +243,16 @@ export default function ConfigPage() {
                 rules={[{ required: true, message: '请填写演出链接' }]}
               >
                 <Input placeholder="https://detail.damai.cn/item.htm?id=..." />
+              </Form.Item>
+            </Col>
+            <Col xs={24} md={8}>
+              <Form.Item name="ticket_prices" label="票价顺序（元）">
+                <Input placeholder="680,480,380" />
+              </Form.Item>
+            </Col>
+            <Col xs={24} md={8}>
+              <Form.Item name="budget" label="总预算（0 表示不限）">
+                <InputNumber min={0} precision={0} />
               </Form.Item>
             </Col>
             <Col xs={24} md={8}>
@@ -267,7 +281,7 @@ export default function ConfigPage() {
         <Card title="策略 / 代理 / 依赖" size="small" style={{ marginBottom: 16 }}>
           <Row gutter={16}>
             <Col xs={24} md={8}>
-              <Form.Item name="auto_strike" label="自动下单" valuePropName="checked">
+              <Form.Item name="auto_strike" label="定时选票（关闭则立即尝试）" valuePropName="checked">
                 <Switch />
               </Form.Item>
             </Col>

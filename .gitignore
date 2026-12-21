@@ -24,3 +24,5 @@ logs/*.log
 
 /node_modules/
 /_site/
+
+/DamaiHelper-AI-Ticket.zip

@@ -21,8 +21,9 @@ from scripts.task_runner import TaskRunner  # noqa: E402
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="DamaiHelper 逻辑层 CLI")
     parser.add_argument("--config", default=None, help="配置文件路径")
-    parser.add_argument("--dry-run", action="store_true", default=True, help="仅跑逻辑，不启动真浏览器")
-    parser.add_argument("--real", action="store_true", help="已停用，仅支持本地演练")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="仅跑逻辑，不启动真浏览器")
+    mode.add_argument("--real", action="store_true", help="打开 Chrome 进行选票，手动确认订单")
     parser.add_argument("--schedule", action="store_true", help="仅注册定时任务并打印计划")
     parser.add_argument("--accounts", action="store_true", help="执行多账户逻辑流程")
     return parser
@@ -30,15 +31,18 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
-    if args.real:
-        print("仅支持本地演练，未提交订单。", file=sys.stderr)
+    if args.real and (args.accounts or args.schedule):
+        print("--real 仅适用于单个抢票任务，定时请设置 strike_time。", file=sys.stderr)
+        return 2
+    if args.config and not Path(args.config).is_file():
+        print("找不到指定的任务文件，请检查路径。", file=sys.stderr)
         return 2
     config = load_config(args.config)
     params = resolve_ticket_params(config)
-    dry_run = True
+    dry_run = not args.real
 
     print("=== DamaiHelper CLI ===")
-    print(f"platform={params['platform']} event={params['event_url']}")
+    print(f"platform={params['platform']} mode={'演练' if dry_run else '实机选票'}")
     print(f"tickets={params['tickets']} auto_strike={params['auto_strike']} dry_run={dry_run}")
 
     if args.schedule:

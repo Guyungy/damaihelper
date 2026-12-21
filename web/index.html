@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>🎟_ DamaiHelper 本地演练 - Web控制端</title>
+  <title>🎟_ DamaiHelper AI 抢票控制台 - Web控制端</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DamaiHelper 多平台演出抢票自动化脚本网页版控制中心">
 
@@ -1195,7 +1195,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
     <div class="logo-container">
       <span class="logo-icon">🎟️</span>
       <div class="logo-text">
-        <h1>DamaiHelper 本地演练</h1>
+        <h1>DamaiHelper AI 抢票控制台</h1>
         <p>Enterprise Edition Control Center v2.5.0</p>
       </div>
     </div>
@@ -1449,7 +1449,15 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
                 <span class="input-desc">场次卡片列表中的序号优先级，英文逗号分隔</span>
               </div>
               <div class="form-group">
-                <label for="target_price_range">票档选择策略</label>
+                <label for="target_prices">优先票价（元，英文逗号分隔）</label>
+                <input type="text" id="target_prices" placeholder="680,480,380">
+              </div>
+              <div class="form-group">
+                <label for="target_budget">总预算（元，0 表示不限）</label>
+                <input type="number" min="0" id="target_budget" value="0">
+              </div>
+              <div class="form-group">
+                <label for="target_price_range">没有优先票价时的策略</label>
                 <select id="target_price_range">
                   <option value="lowest_to_highest">价格从低到高 (lowest_to_highest)</option>
                   <option value="highest_to_lowest">价格从高到低 (highest_to_lowest)</option>
@@ -1501,8 +1509,8 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
               <div class="form-group full-width">
                 <div class="switch-container">
                   <div class="switch-label-group">
-                    <span class="switch-title">极速自动出手 (Auto Strike)</span>
-                    <span class="input-desc">开售瞬间无需人工点击，毫秒级自动提交购买</span>
+                    <span class="switch-title">定时选票</span>
+                    <span class="input-desc">开售时尝试选择票档和张数，需手动提交订单。关闭后立即尝试。</span>
                   </div>
                   <label class="switch">
                     <input type="checkbox" id="strategy_auto" checked>
@@ -2093,7 +2101,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       <div class="switch-container">
         <div class="switch-label-group">
           <span class="switch-title">启用自动秒杀下单</span>
-          <span class="input-desc">此配置仅用于演练，不提交订单</span>
+          <span class="input-desc">实机选票后请手动核对并提交订单</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="auto_buy_check" checked>
@@ -2102,6 +2110,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       </div>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;">
+        <button class="btn btn-success" onclick="startTicketingSim(true)">实机选票</button>
         <button id="start-btn" class="btn btn-success" onclick="startTicketingSim()">开始本地演练</button>
         <button id="stop-btn" class="btn btn-danger" onclick="stopTicketingSim()" disabled>停止任务</button>
         <button id="retry-btn" class="btn btn-warning" onclick="retryTicketingSim()" disabled>重试任务</button>
@@ -2332,7 +2341,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
 
   <!-- Footer Section -->
   <footer>
-    <p>DamaiHelper 本地演练 Web控制端。前端技术栈：Vanilla HTML5 & CSS3 & ES6。</p>
+    <p>DamaiHelper AI 抢票控制台 Web控制端。前端技术栈：Vanilla HTML5 & CSS3 & ES6。</p>
     <p style="margin-top:8px; color: var(--accent-cyan); font-size:12px;">© 2026 Guyungy/damaihelper. Open Source under
       AGPL-3.0 License.</p>
   </footer>
@@ -2496,8 +2505,8 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       document.getElementById('dashboard_host').value = dash.host || "0.0.0.0";
       document.getElementById('dashboard_port').value = dash.port || 8765;
 
-      const acc = (config.accounts && config.accounts.acc_primary) || {};
-      const platform = acc.platform || "taopiaopiao";
+      const acc = Object.values(config.accounts || {})[0] || {};
+      const platform = acc.platform || "damai";
       document.getElementById('account_platform').value = platform;
       updatePlatformBadges(platform);
 
@@ -2512,6 +2521,8 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       const priorities = target.priorities || {};
       document.getElementById('target_date_priorities').value = (priorities.date || []).join(', ');
       document.getElementById('target_session_priorities').value = (priorities.session || []).join(', ');
+      document.getElementById('target_prices').value = (priorities.prices || []).join(', ');
+      document.getElementById('target_budget').value = target.budget || 0;
       document.getElementById('target_price_range').value = priorities.price_range || "lowest_to_highest";
       document.getElementById('target_tickets').value = target.tickets || 2;
       document.getElementById('target_viewers').value = (target.viewers || []).join(', ');
@@ -2584,8 +2595,10 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
               "priorities": {
                 "date": parseIntList(document.getElementById('target_date_priorities').value),
                 "session": parseIntList(document.getElementById('target_session_priorities').value),
+                "prices": parseIntList(document.getElementById('target_prices').value),
                 "price_range": document.getElementById('target_price_range').value
               },
+              "budget": Number(document.getElementById('target_budget').value),
               "tickets": parseInt(document.getElementById('target_tickets').value) || 2,
               "viewers": parseIntList(document.getElementById('target_viewers').value)
             },
@@ -2728,6 +2741,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
 
     // Get API Endpoint based on configured Host & Port
     function getApiBaseUrl() {
+      if (['localhost', '127.0.0.1'].includes(location.hostname)) return location.origin + '/api';
       let host = (document.getElementById('dashboard_host') || {}).value || 'localhost';
       const port = (document.getElementById('dashboard_port') || {}).value || '8765';
       // 0.0.0.0 / :: 是监听地址，浏览器侧应改为 localhost
@@ -3382,7 +3396,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
       document.getElementById("retry-btn").disabled = (status !== 'completed');
 
       let stateText = "未开始";
-      if (status === 'completed') stateText = "演练完成，未下单";
+      if (status === 'completed') stateText = "任务结束，请核对日志，未下单";
       else if (status === 'stopped') {
         stateText = "任务已停止";
         highlightFlowNode("", "idle");
@@ -3425,7 +3439,8 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
         });
     }
 
-    function startTicketingSim() {
+    function startTicketingSim(live = false) {
+      if (live && !confirm("在 Chrome 启动大麦实机选票？登录、下单与支付由你确认。")) return;
       if (ticketingActive || isSimulationRunning) {
         alert("抢票任务或环境部署已在运行中！");
         return;
@@ -3463,7 +3478,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
         .then(() => apiRequest("/ticket/start", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ dry_run: true })
+          body: JSON.stringify({ dry_run: !live })
         }))
         .then((data) => {
           appendLog("SYSTEM", `🎉 已联接后端，任务启动: ${data.task_id || "ok"} (dry_run=${data.dry_run !== false})`, "system");
@@ -3471,6 +3486,7 @@ header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </s
         })
         .catch(err => {
           appendLog("SYSTEM", `未探测到活跃后端: ${err.message}`, "warning");
+          if (live) { finishTaskUI("error"); return; }
           appendLog("SYSTEM", "⚠️ 降级为本地工作区状态机，演示完整业务流程...", "warning");
 
           const autoInstall = document.getElementById("dep_auto_install").checked;
