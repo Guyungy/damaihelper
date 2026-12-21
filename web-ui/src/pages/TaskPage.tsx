@@ -9,7 +9,6 @@ import {
   Card,
   Row,
   Col,
-  Switch,
   Input,
 } from 'antd'
 import { PlayCircleOutlined, PauseCircleOutlined, ClearOutlined, CloudDownloadOutlined } from '@ant-design/icons'
@@ -37,7 +36,6 @@ export default function TaskPage() {
   const [progress, setProgress] = useState(0)
   const [logs, setLogs] = useState<LogEntry[]>([])
   const [offset, setOffset] = useState(0)
-  const [dryRun, setDryRun] = useState(true)
   const [depText, setDepText] = useState('ultralytics\nhttpx\norjson')
   const terminalRef = useRef<HTMLDivElement>(null)
   const pollRef = useRef<number | null>(null)
@@ -91,8 +89,8 @@ export default function TaskPage() {
       setProgress(0)
       setStatus('running')
       setRunning(true)
-      const res = await startTicket({ dry_run: dryRun })
-      message.success(`任务已启动 ${res.task_id || ''}`)
+      const res = await startTicket({ dry_run: true })
+      message.success(`本地演练已启动 ${res.task_id || ''}`)
       poll(0)
     } catch (e: any) {
       setRunning(false)
@@ -151,10 +149,7 @@ export default function TaskPage() {
               </Space>
             }
             extra={
-              <Space>
-                <span className="muted">dry-run</span>
-                <Switch checked={dryRun} onChange={setDryRun} />
-              </Space>
+              <Tag color="blue">仅演练 · 不下单</Tag>
             }
           >
             <Space wrap style={{ marginBottom: 16 }}>
@@ -164,7 +159,7 @@ export default function TaskPage() {
                 onClick={onStart}
                 disabled={running}
               >
-                启动抢票编排
+                开始本地演练
               </Button>
               <Button danger icon={<PauseCircleOutlined />} onClick={onStop} disabled={!running}>
                 停止
@@ -193,7 +188,7 @@ export default function TaskPage() {
           </Card>
         </Col>
         <Col xs={24} md={8}>
-          <Card title="依赖部署（逻辑任务）">
+          <Card title="模拟依赖检查">
             <Input.TextArea
               rows={8}
               value={depText}
@@ -206,7 +201,7 @@ export default function TaskPage() {
               onClick={onDeps}
               disabled={running}
             >
-              启动依赖任务
+              开始演练（不安装软件）
             </Button>
             <Typography.Paragraph type="secondary" style={{ marginTop: 12, marginBottom: 0 }}>
               真实 pip / CUDA 安装请用：

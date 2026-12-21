@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+:root{--ink:#181630;--sub:#56556b;--purple:#3623ad;--yellow:#ffdf74;--bg:#eef1f7;--line:#d3d5e2}
+body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1120px,92%);margin:auto}
+a{color:var(--purple);text-underline-offset:4px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top,.row,.actions,nav,.brand,.check{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.between{justify-content:space-between}
+.top{padding:15px 0}
+.brand,nav a,.star-link{color:var(--ink);text-decoration:none;font-weight:600}
+.brand{gap:6px;font:800 23px "Avenir Next",sans-serif;letter-spacing:-1px}
+.brand i{width:27px;height:20px;border-radius:4px;transform:rotate(-18deg);background:radial-gradient(circle at 0 50%,white 3px,transparent 3.5px),radial-gradient(circle at 100% 50%,white 3px,transparent 3.5px),var(--purple)}
+.brand small{color:var(--purple);font-weight:800;letter-spacing:0}
+nav{gap:30px;font-size:15px}nav a:hover{color:var(--purple);text-decoration:underline}
+.top .star-link{background:var(--yellow);border-radius:8px;padding:10px 17px;font-weight:700;font-size:15px;white-space:nowrap}
+.top .star-link:hover{background:#ffd041}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,46px);line-height:1.2;letter-spacing:-.04em}
+h2{font-size:21px}h3{font-size:24px;line-height:1.4}
+.intro{padding:32px 0 23px;display:grid;gap:10px}
+.intro p,.muted,small,details,footer{color:var(--sub)}small,.muted,details,footer{font-size:14px}
+.desk,.arena{display:grid;grid-template-columns: .9fr 1.1fr;gap:clamp(20px,4vw,54px);align-items:start}
+.ticket,.inbox,.coach,.venue,#saved,#lab,footer{display:grid;gap:14px;min-width:0}
+.ticket,.inbox{gap:13px}
+.ticket{background:white;padding:24px 27px;border-radius:16px;box-shadow:0 6px 18px #21116e0a}
+.poster{position:relative;border-radius:14px;isolation:isolate;overflow:hidden;background:#261a87;color:white;min-height:235px;display:grid;align-content:space-between;padding:24px;font-weight:600}
+.poster:before,.poster:after{content:"";position:absolute;width:96%;height:145%;top:0;right:-39%;z-index:-2;border-radius:100%;background:repeating-radial-gradient(ellipse at center, #b6c9ff 0 1.8px,transparent 2.7px 9px);transform:rotate(-29deg)}
+.poster:after{top:38%;right:-9%;height:120%;background:repeating-radial-gradient(ellipse at center, #fc99ce 0 2px,transparent 3px 9px);transform:rotate(19deg);z-index:-1;opacity:.67}
+.poster div,.poster b{text-shadow:0 2px 8px #241a7b}
+.poster b{font:900 clamp(40px,5vw,63px) "Songti SC",serif;letter-spacing:.05em}
+.poster small{background:var(--yellow);position:absolute;right:16px;top:18px;color:var(--ink);padding:3px 8px;border-radius:4px;font-size:12px}
+#preview{width:100%;max-height:420px;object-fit:contain;background:white;border-radius:10px}
+button,input,textarea{color:inherit;font:inherit;background:white;border:1px solid #bfc2d4;border-radius:8px;min-height:43px;padding:9px 12px;min-width:0}
+button,summary{cursor:pointer}
+button{font-weight:600;font-size:15px}
+button:hover:not(:disabled){border-color:var(--purple);color:var(--purple)}
+button.primary,button.primary:hover:not(:disabled),button[aria-pressed=true]:not(:disabled){background:var(--purple);color:white;border-color:var(--purple)}
+button.primary:hover:not(:disabled){background:#251786}
+button.plain{color:var(--purple);background:transparent;padding:3px;border:0;min-height:32px}
+button:disabled{cursor:default;opacity:.53}
+:focus-visible{outline:3px solid #0972c9;outline-offset:3px}
+.actions{gap:9px}.actions button{flex:1 1 auto}
+label{display:grid;min-width:0;gap:5px;color:var(--sub);font-size:14px;font-weight:550}
+input,textarea{width:100%;color:var(--ink);font-size:16px;font-weight:400;max-width:100%}
+textarea{line-height:1.7;resize:vertical}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.priceLine{grid-template-columns:2fr 1fr}
+input[type=datetime-local]{padding-inline:7px;font-size:14px}
+.check{color:var(--ink);cursor:pointer;gap:9px}
+.check input{accent-color:var(--purple);height:18px;width:18px;min-height:0}
+.tear{position:relative;border-top:2px dashed var(--line);margin:7px 0}
+.tear:before,.tear:after{position:absolute;content:"";top:-14px;width:26px;height:26px;background:var(--bg);border-radius:50%}
+.tear:before{left:-40px}.tear:after{right:-40px}
+.notice,#thanks{background:#fff3cc;color:#5a3b08;border-radius:9px;padding:13px 16px;font-size:14px}
+.notice .row{margin-top:7px;gap:6px}.notice button{font-size:13px;min-height:36px;padding:6px 10px}
+#warning{color:#9d2c40;font-weight:600}#warning:empty,#policy:empty,#review:empty{display:none}
+#tiers{gap:8px}#tiers button{font-size:14px}
+#summary{color:var(--sub);font-size:15px;margin-top:5px}
+#saved,#lab,footer.wrap{border-top:1px solid #c8ccda;margin-top:38px;padding:28px 0 0}
+#list .row{padding:13px 0;border-bottom:1px solid var(--line)}
+#list b{flex:1 1 200px}#list button{font-size:14px}
+.venue{background:#20195d;color:white;text-align:center;padding:22px;border-radius:14px}
+.venue>div:first-child{border-top:6px solid var(--yellow);border-radius:48%;width:60%;padding-top:5px;margin:auto}
+.venue small{color:#dddafa}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.seats button{background:#dcd6fe;color:#291f74;border:none;border-radius:8px 8px 20px 20px;padding:10px 4px;font-size:14px}
+.seats button:first-child,.seats button:last-child{grid-column:1/-1}
+.seats button[aria-pressed=true]:not(:disabled){background:var(--yellow);color:var(--ink)}
+.coach{align-self:center}footer.wrap{padding-bottom:44px}
+[hidden]{display:none!important}
+@media(max-width:930px){.desk{gap:18px;grid-template-columns: .83fr 1.17fr}.ticket{padding:19px}.tear:before{left:-32px}.tear:after{right:-32px}}
+@media(max-width:780px){.desk,.arena{grid-template-columns:1fr}.top{gap:10px}.top .star-link{padding:10px;font-size:14px}.brand{font-size:20px}nav{order:3;width:100%;justify-content:space-between;gap:8px}.intro{padding:21px 0}.poster{min-height:190px}.wrap{max-width:570px}input[type=datetime-local]{font-size:16px}.ticket{padding:18px}.tear:before{left:-31px}.tear:after{right:-31px}}
+@media(max-width:500px){.pair:has(input[type=datetime-local]){grid-template-columns:1fr}.actions button{font-size:14px;padding:9px}.poster{padding:18px}.brand i{display:none}.brand{font-size:18px}.top .star-link{font-size:13px;padding:10px 8px}}
+
+#llm:empty{display:none}#llm{display:grid;gap:10px}#llm div{font-size:14px;line-height:1.8}

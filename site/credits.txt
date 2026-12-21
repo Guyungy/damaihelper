@@ -1,0 +1,8 @@
+DamaiHelper – OCR acknowledgements
+Tesseract.js & tesseract.js-core (Apache-2.0)
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+Chinese simplified and English language data, 4.0.0_best_int
+https://github.com/naptha/tessdata
+https://github.com/tesseract-ocr/tessdata_fast
+Third-party license files are included in site/vendor/ in the published build.

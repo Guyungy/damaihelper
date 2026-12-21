@@ -30,14 +30,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts && npm test && npm run build
+      - run: python3 -m unittest discover -s tests
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Only upload the content inside `.github/workflows`
-          path: '.github/workflows/'
+          path: '_site/'
 
       - name: Deploy to GitHub Pages
         id: deployment

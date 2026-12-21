@@ -1,0 +1,16 @@
+{
+  "name": "damaihelper-pages",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0",
+  "scripts": {
+    "build": "node tools/build-site.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "tesseract.js": "^6.0.1",
+    "tesseract.js-core": "^6.1.2"
+  }
+}

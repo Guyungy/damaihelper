@@ -49,7 +49,7 @@ python tools\install_deps.py --skip-torch
 |------|------|------|
 | GET | `/api/health` | 健康检查 |
 | GET/POST | `/api/config` | 配置读写 |
-| POST | `/api/ticket/start` | 启动编排（默认 dry_run） |
+| POST | `/api/ticket/start` | 仅支持本地演练，dry_run 传 false 将返回 400，不下单 |
 | POST | `/api/ticket/stop` | 停止 |
 | GET | `/api/ticket/logs?offset=` | 增量日志 |
 | POST | `/api/dependencies/install` | 依赖逻辑任务 |

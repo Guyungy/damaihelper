@@ -1,15 +1,8 @@
 # coding: utf-8
-"""抢票任务编排器：按配置驱动阶段化流程，可停止、可回调日志。
-
-设计目标：
-- 不依赖真实浏览器也能跑通完整业务逻辑
-- 与 ticket_script.Concert 阶段语义对齐
-- 供 Web 后端调度；CLI 也可直接调用
-"""
+"""Web 和 CLI 的本地流程演练。所有场次提示均为模拟，不产生订单。"""
 
 from __future__ import annotations
 
-import random
 import threading
 import time
 import uuid
@@ -76,6 +69,8 @@ class TaskRunner:
             return {"status": "stopping", "task_id": handle.task_id}
 
     def start_ticket(self, config: Optional[Dict[str, Any]] = None, dry_run: bool = True) -> Dict[str, Any]:
+        if dry_run is not True:
+            return {"status": "error", "code": "simulation_only", "message": "仅支持本地演练，不会提交订单"}
         if self.is_busy():
             return {"status": "error", "message": "已有任务在运行", "code": "busy"}
 
@@ -164,131 +159,33 @@ class TaskRunner:
     # ticket flow
     # ------------------------------------------------------------------
     def _build_ticket_steps(self, params: Dict[str, Any]) -> List[FlowStep]:
-        platform = str(params.get("platform") or "damai").upper()
-        proxy_addr = params.get("proxy_addr") or ""
-        proxy_desc = proxy_addr if proxy_addr else "直连模式 (DIRECT)"
-        event_url = params.get("event_url") or ""
-        mobile = params.get("mobile") or "未配置"
-        dates = params.get("date_priorities") or [1]
-        sessions = params.get("session_priorities") or [1]
-        tickets = params.get("tickets") or 1
-        viewers = params.get("viewers") or [0]
-        auto_strike = bool(params.get("auto_strike", True))
-        ai_enabled = bool(params.get("ai_enabled", False))
-        max_retries = params.get("max_retries") or 180
-
-        steps = [
-            FlowStep(5, "INFO", f"正在连接代理路由服务器: {proxy_desc}", 0.35, "init"),
-            FlowStep(10, "SYSTEM", "已注入 Selenium 隐身防御补丁 (--disable-blink-features=AutomationControlled)", 0.3, "fingerprint"),
-            FlowStep(15, "INFO", "正在初始化 Chrome WebDriver 浏览器控制端...", 0.4, "driver"),
-            FlowStep(20, "INFO", f"正在导航并拉取平台 [{platform}] 的演出详情页...", 0.4, "navigate"),
-            FlowStep(24, "DEBUG", f"目标购票地址: {event_url}", 0.25, "navigate"),
-            FlowStep(30, "INFO", "正在解析账户登录 Cookies 凭证信息 (cookies.pkl)...", 0.35, "login"),
-            FlowStep(36, "WARNING", "本地未检测到 cookies.pkl 授权缓存。正在启动扫码登录安全防护窗口...", 0.4, "login"),
-            FlowStep(42, "SYSTEM", f"### 扫码登录引导 ### 绑定手机: {mobile}，请在弹出的浏览器界面中扫描二维码以同步账户授权...", 0.55, "login"),
-            FlowStep(50, "INFO", "同步 Cookies 凭证成功，已持久化写入本地 cookies.pkl", 0.35, "login"),
-            FlowStep(55, "DEBUG", "### 载入 Cookie 验证状态成功 ### 正在向购票目标页面进行跳转...", 0.3, "detail"),
-            FlowStep(62, "INFO", f"正在解析日历票档卡片... 优先日期 {dates} / 优先场次 {sessions}", 0.4, "select"),
-            FlowStep(68, "INFO", f"AI 选座模块: {'启用' if ai_enabled else '关闭'}；最大重试 {max_retries}", 0.3, "select"),
-            FlowStep(74, "INFO", "检测到安全滑块盾保护，验证码求解模块介入...", 0.45, "captcha"),
-            FlowStep(80, "INFO", "滑块盾验证突破成功！正在加载订单结算页...", 0.35, "captcha"),
-            FlowStep(86, "INFO", f"正在检索余票状态... 余票可用！勾选购票数 [{tickets}]，实名观演人索引 {viewers}", 0.4, "order"),
-            FlowStep(92, "SYSTEM", "### 极速自动出手 (Auto Strike) ### 提交抢购订单包中..." if auto_strike else "已完成自动化选座，等待人工确认提交...", 0.45, "order"),
+        count = params["tickets"]
+        return [
+            FlowStep(10, "SYSTEM", "本地演练开始，不登录、不访问票务平台、不生成订单"),
+            FlowStep(30, "INFO", f"计划人数 {count}，请核对公告中的每单限购数量"),
+            FlowStep(55, "INFO", f"场次偏好序号 {params['session_priorities']}，请以官方场次为准"),
+            FlowStep(75, "INFO", "练习选择票档，请确认总预算与备选区域"),
+            FlowStep(90, "INFO", "练习核对开票时间和实名规则"),
         ]
 
-        if auto_strike:
-            steps.extend(
-                [
-                    FlowStep(98, "INFO", "🎉 [SUCCESS] 订单提交成功！接口返回状态码 200 OK。", 0.3, "success"),
-                    FlowStep(100, "SYSTEM", "🎟️ 抢票成功！已锁定场次座位，请在规定时间内完成付款！", 0.2, "success"),
-                ]
-            )
-        else:
-            steps.append(
-                FlowStep(
-                    100,
-                    "WARNING",
-                    "[INFO] 未启用自动秒杀下单。已完成自动化选座，请在浏览器界面手工提交订单。",
-                    0.25,
-                    "success",
-                )
-            )
-        return steps
-
     def _run_ticket_flow(
-        self,
-        task_id: str,
-        params: Dict[str, Any],
-        dry_run: bool,
-        stop_event: threading.Event,
+        self, task_id: str, params: Dict[str, Any], dry_run: bool, stop_event: threading.Event
     ) -> None:
         try:
-            mode = "逻辑演练模式 (dry-run)" if dry_run else "实机调度模式"
-            self._log("SYSTEM", f"任务 {task_id} 启动 · {mode}")
-            self._log("INFO", f"账户={params.get('account_id')} 平台={params.get('platform')} 票数={params.get('tickets')}")
-
-            # 预热阶段（来自 strategy.preheat_stages，仅影响节奏，不真的等待开售）
-            stages = params.get("preheat_stages") or []
-            if stages:
-                self._log("INFO", f"预热阶段配置: {stages}（逻辑层仅记录，不等待真实开售）")
-
-            steps = self._build_ticket_steps(params)
-            for step in steps:
+            for step in self._build_ticket_steps(params):
                 if self._stopped(stop_event):
                     self._finish_stopped()
                     return
-
                 self._progress(step.progress, step.message)
                 self._log(step.level, step.message)
-
-                # 滑块阶段接入 YOLO（本机 CUDA / mock 均可）
-                if step.phase == "captcha" and "滑块盾保护" in step.message:
-                    self._run_yolo_slider(params)
-
-                # 轻微抖动，让日志节奏更自然
-                jitter = random.uniform(0.0, 0.12)
-                if self._sleep(step.delay + jitter, stop_event):
+                if self._sleep(step.delay, stop_event):
                     self._finish_stopped()
                     return
-
-            if self._stopped(stop_event):
-                self._finish_stopped()
-                return
-
-            self._finish_completed("抢票任务完成")
-            self._log("SYSTEM", f"任务 {task_id} 已完成")
-        except Exception as exc:  # noqa: BLE001 - 顶层捕获保证状态收敛
+            self._finish_completed("演练完成，未生成订单")
+            self._log("SYSTEM", f"演练 {task_id} 已完成，未生成订单")
+        except Exception as exc:
             self._finish_error(exc)
 
-    def _run_yolo_slider(self, params: Dict[str, Any]) -> None:
-        """调用本机 YOLO 引擎求解滑块偏移（无权重时自动 mock）。"""
-        try:
-            from .yolo_engine import engine
-
-            status = engine.ensure_loaded(allow_download=False)
-            device = status.get("device") or "cpu"
-            mock = status.get("mock_mode")
-            self._log(
-                "AI",
-                f"YOLO 引擎就绪 device={device} mock={mock} weights={status.get('weights')}",
-            )
-            result = engine.solve_slider(image=None)
-            offset = result.get("offset_px", 170)
-            conf = result.get("confidence", 0)
-            ms = result.get("infer_ms", 0)
-            self._log(
-                "AI",
-                f"滑块检测完成 offset={offset}px conf={conf:.2f} infer={ms:.1f}ms "
-                f"({'mock' if result.get('mock') else 'yolo'})",
-            )
-            if params.get("ai_enabled"):
-                self._log("AI", "strategy.ai_enabled=true，已将偏移写入会话（逻辑层）")
-        except Exception as exc:  # noqa: BLE001
-            self._log("WARNING", f"YOLO 滑块求解跳过: {exc}")
-
-    # ------------------------------------------------------------------
-    # dependency flow
-    # ------------------------------------------------------------------
     def _run_dependency_flow(
         self,
         task_id: str,
@@ -312,8 +209,8 @@ class TaskRunner:
                     self._finish_stopped()
                     return
 
-            self._log("SYSTEM", "环境依赖安装及配置成功！")
-            self._finish_completed("依赖安装完成")
+            self._log("SYSTEM", "模拟依赖检查结束，未安装软件。")
+            self._finish_completed("依赖演练完成，未安装软件")
         except Exception as exc:  # noqa: BLE001
             self._finish_error(exc)
 
