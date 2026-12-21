@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="438" viewBox="0 0 1320 438" role="img" aria-label="DamaiHelper AI · 把演出海报变成开票提醒">
+<title>DamaiHelper AI · 把演出海报变成开票提醒</title><desc>DamaiHelper AI · 把演出海报变成开票提醒</desc>
+<g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<defs>
+<linearGradient id="sky" x2="1" y2=".35"><stop stop-color="#171438"/><stop offset=".54" stop-color="#272057"/><stop offset="1" stop-color="#4a2bc3"/></linearGradient>
+<linearGradient id="disc" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#180e42"/><stop offset=".32" stop-color="#423182"/><stop offset=".5" stop-color="#100d2e"/><stop offset=".78" stop-color="#211558"/><stop offset="1" stop-color="#6952d1"/></linearGradient>
+<linearGradient id="paper" x2="0.3" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eeeaff"/></linearGradient>
+<clipPath id="round"><rect width="1320" height="438" rx="28"/></clipPath>
+<path id="ticket" d="M20 0H470Q490 0 490 20V124A19 19 0 0 0 490 162V266Q490 286 470 286H20Q0 286 0 266V162A19 19 0 0 0 0 124V20Q0 0 20 0Z"/>
+</defs>
+<g clip-path="url(#round)">
+<rect width="1320" height="438" fill="url(#sky)"/>
+<g transform="translate(1198,78) rotate(-18)"><circle r="336" fill="url(#disc)" stroke="#9681ff" stroke-width="3"/><g fill="none" stroke="#b3a7ff" stroke-opacity=".29" stroke-width="1.5"><circle r="125"/><circle r="132"/><circle r="139"/><circle r="146"/><circle r="153"/><circle r="160"/><circle r="167"/><circle r="174"/><circle r="181"/><circle r="188"/><circle r="195"/><circle r="202"/><circle r="209"/><circle r="216"/><circle r="223"/><circle r="230"/><circle r="237"/><circle r="244"/><circle r="251"/><circle r="258"/><circle r="265"/><circle r="272"/><circle r="279"/><circle r="286"/><circle r="293"/><circle r="300"/><circle r="307"/><circle r="314"/><circle r="321"/><circle r="328"/></g><circle r="113" fill="#fe8baf"/><circle r="79" stroke="#462165" fill="none" stroke-width="2"/><circle r="15" fill="#271c55"/></g>
+<g stroke="#ab97ff" stroke-opacity=".47" stroke-width="1.4" fill="none"><path d="M 416 511 C 825 145 792 655 1048 -95"/><path d="M 428 511 C 831 142 799 648 1056 -95"/><path d="M 440 511 C 837 139 806 641 1064 -95"/><path d="M 452 511 C 843 136 813 634 1072 -95"/><path d="M 464 511 C 849 133 820 627 1080 -95"/><path d="M 476 511 C 855 130 827 620 1088 -95"/><path d="M 488 511 C 861 127 834 613 1096 -95"/><path d="M 500 511 C 867 124 841 606 1104 -95"/><path d="M 512 511 C 873 121 848 599 1112 -95"/><path d="M 524 511 C 879 118 855 592 1120 -95"/><path d="M 536 511 C 885 115 862 585 1128 -95"/><path d="M 548 511 C 891 112 869 578 1136 -95"/><path d="M 560 511 C 897 109 876 571 1144 -95"/><path d="M 572 511 C 903 106 883 564 1152 -95"/><path d="M 584 511 C 909 103 890 557 1160 -95"/><path d="M 596 511 C 915 100 897 550 1168 -95"/><path d="M 608 511 C 921 97 904 543 1176 -95"/><path d="M 620 511 C 927 94 911 536 1184 -95"/><path d="M 632 511 C 933 91 918 529 1192 -95"/><path d="M 644 511 C 939 88 925 522 1200 -95"/><path d="M 656 511 C 945 85 932 515 1208 -95"/><path d="M 668 511 C 951 82 939 508 1216 -95"/><path d="M 680 511 C 957 79 946 501 1224 -95"/><path d="M 692 511 C 963 76 953 494 1232 -95"/><path d="M 704 511 C 969 73 960 487 1240 -95"/><path d="M 716 511 C 975 70 967 480 1248 -95"/><path d="M 728 511 C 981 67 974 473 1256 -95"/><path d="M 740 511 C 987 64 981 466 1264 -95"/><path d="M 752 511 C 993 61 988 459 1272 -95"/><path d="M 764 511 C 999 58 995 452 1280 -95"/><path d="M 776 511 C 1005 55 1002 445 1288 -95"/><path d="M 788 511 C 1011 52 1009 438 1296 -95"/><path d="M 800 511 C 1017 49 1016 431 1304 -95"/><path d="M 812 511 C 1023 46 1023 424 1312 -95"/><path d="M 824 511 C 1029 43 1030 417 1320 -95"/><path d="M 836 511 C 1035 40 1037 410 1328 -95"/><path d="M 848 511 C 1041 37 1044 403 1336 -95"/><path d="M 860 511 C 1047 34 1051 396 1344 -95"/><path d="M 872 511 C 1053 31 1058 389 1352 -95"/><path d="M 884 511 C 1059 28 1065 382 1360 -95"/><path d="M 896 511 C 1065 25 1072 375 1368 -95"/><path d="M 908 511 C 1071 22 1079 368 1376 -95"/><path d="M 920 511 C 1077 19 1086 361 1384 -95"/><path d="M 932 511 C 1083 16 1093 354 1392 -95"/></g>
+<g transform="translate(68 65)">
+<g transform="rotate(-12 26 20)"><path d="M4 0H49Q53 0 53 4V11A8 8 0 0 0 53 27V34Q53 38 49 38H4Q0 38 0 34V27A8 8 0 0 0 0 11V4Q0 0 4 0" fill="#ffdf74"/><path d="M35 4V34" stroke="#392450" stroke-width="2.5" stroke-dasharray="4 3"/></g>
+<text x="74" y="28" fill="#dfd9ff" font-weight="600" letter-spacing="1" font-size="23">开源演出助手</text>
+<text x="-4" y="149" font-family="Arial,Helvetica,sans-serif" font-size="98" font-weight="900" letter-spacing="-5" fill="#fff">DamaiHelper</text>
+<g transform="translate(563,74) rotate(-7 44 38)">
+<rect width="85" height="76" rx="15" fill="#ffdf74"/>
+<text x="42" y="56" fill="#201837" font-weight="900" text-anchor="middle" font-size="53" letter-spacing="-2">AI</text></g>
+<text x="0" y="235" font-size="48" font-weight="800" fill="#fff">把演出海报变成开票提醒</text>
+<text x="1" y="310" font-size="25" letter-spacing="1" fill="#dacfff">本机识读　 /　 改期核对　 /　 多人预算</text></g>
+<g transform="translate(777 88) rotate(8 245 143)"><use href="#ticket" fill="#9280ed" stroke="#c7bdff" stroke-width="2"/></g>
+<g transform="translate(757 67) rotate(-7 245 143)">
+<use href="#ticket" fill="url(#paper)"/>
+<path d="M385 0V286" stroke="#afa5cb" stroke-width="2.5" stroke-dasharray="7 6"/>
+<g fill="#231842">
+<text x="35" y="52" font-size="25" font-weight="700">潮汐之后　上海站</text><text x="348" y="51" font-size="18" text-anchor="end">示例</text>
+<path stroke="#bdb6d2" d="M35 72H350"/>
+<text x="35" y="114" font-size="24" font-weight="700" fill="#5647ac">03.08　开票时间变更</text>
+<text x="32" y="181" font-size="45" fill="#746f8a" font-weight="700">12:00</text>
+<path d="M29 166H150" stroke="#dc4767" stroke-width="5"/>
+<path d="M160 164H195M181 151L195 164L181 177" stroke="#3623ad" stroke-width="4" fill="none"/>
+<text x="209" y="182" font-size="54" font-weight="900" fill="#3623ad" letter-spacing="-2">18:00</text>
+<rect x="33" y="212" width="311" height="45" rx="10" fill="#ffdf74"/>
+<text x="188" y="242" text-anchor="middle" font-size="22" font-weight="700">提前 30 分钟、5 分钟提醒</text>
+<g transform="translate(462 30) rotate(90)"><rect x="0" y="0" width="3" height="43"/><rect x="5" y="0" width="2" height="43"/><rect x="11" y="0" width="6" height="43"/><rect x="20" y="0" width="1" height="43"/><rect x="24" y="0" width="3" height="43"/><rect x="30" y="0" width="1" height="43"/><rect x="35" y="0" width="6" height="43"/><rect x="43" y="0" width="3" height="43"/><rect x="50" y="0" width="5" height="43"/><rect x="58" y="0" width="2" height="43"/><rect x="64" y="0" width="2" height="43"/><rect x="69" y="0" width="5" height="43"/><rect x="79" y="0" width="1" height="43"/><rect x="83" y="0" width="4" height="43"/><rect x="91" y="0" width="2" height="43"/><rect x="96" y="0" width="6" height="43"/><rect x="106" y="0" width="1" height="43"/><rect x="111" y="0" width="3" height="43"/><rect x="116" y="0" width="6" height="43"/><rect x="126" y="0" width="2" height="43"/><rect x="131" y="0" width="2" height="43"/><rect x="136" y="0" width="5" height="43"/><rect x="143" y="0" width="3" height="43"/><rect x="150" y="0" width="1" height="43"/><rect x="155" y="0" width="2" height="43"/><rect x="161" y="0" width="6" height="43"/><rect x="171" y="0" width="3" height="43"/><rect x="179" y="0" width="4" height="43"/><rect x="186" y="0" width="2" height="43"/><rect x="192" y="0" width="6" height="43"/></g>
+<text x="438" y="260" text-anchor="middle" font-size="18" font-weight="700">DH</text>
+</g></g></g></g></svg>
