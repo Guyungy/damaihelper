@@ -2,6 +2,10 @@
 
 # 🎟️ DamaiHelper
 
+[**在线体验**](https://guyungy.github.io/damaihelper/) · [**☆ 在 GitHub 点 Star**](https://github.com/Guyungy/damaihelper)
+
+喜欢这个项目？登录 GitHub，在仓库页点击 **Star** 收藏。已经显示 **Starred** 就收藏好了。
+
 **多平台票务自动化 · Web 控制台 · 本机 YOLO/CUDA 逻辑层**
 
 面向学习与联调的抢票助手骨架：配置 → 任务编排 → 日志回传 → AI 滑块接口。  

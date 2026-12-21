@@ -104,7 +104,8 @@ export default function App() {
           <Typography.Title level={4} style={{ margin: 0 }}>
             控制台
           </Typography.Title>
-          <Space>
+          <a className="repo-star" href="https://github.com/Guyungy/damaihelper" target="_blank" rel="noopener noreferrer" title="打开仓库，在 GitHub 点击 Star 收藏项目" aria-label="去 GitHub 给 DamaiHelper 点 Star（新窗口）">☆ GitHub Star ↗</a>
+          <Space className="service-state">
             <Tag icon={<CloudServerOutlined />} color={backendOnline ? 'success' : 'default'}>
               {backendOnline === null ? '检测中' : backendOnline ? '后端在线' : '后端离线'}
             </Tag>

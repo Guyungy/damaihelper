@@ -91,3 +91,24 @@ body {
 .muted {
   color: rgba(0, 0, 0, 0.45);
 }
+
+.app-shell .repo-star {
+  margin-left: auto;
+  margin-right: 16px;
+  padding: 0 13px;
+  border: 1px solid #cfab4e;
+  border-radius: 8px;
+  background: #fff3cc;
+  color: #513900;
+  font-weight: 650;
+  line-height: 40px;
+  white-space: nowrap;
+}
+.app-shell .repo-star:hover { background: #ffe599; color: #281d06; }
+.app-shell .repo-star:focus-visible {outline: 3px solid #1677ff; outline-offset: 3px;}
+@media (max-width: 650px) {
+  .app-shell .ant-layout-header {height:auto; flex-wrap:wrap; line-height:1.6; gap:6px; padding:8px 12px !important;}
+  .app-shell .repo-star {margin-right:0; padding:0 8px;}
+  .app-shell .service-state {flex-basis:100%; flex-wrap:wrap;}
+  .app-shell .ant-layout-sider-collapsed .logo span {display:none;}
+}

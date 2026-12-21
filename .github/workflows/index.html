@@ -1122,6 +1122,28 @@
     .comment {
       color: #64748b;
     }
+
+    .star-link, .star-link:hover {
+      font: 700 14px/1.25 system-ui,sans-serif;
+      white-space: nowrap; display:inline-flex; align-items:center;
+      min-height: 42px; padding: 0 15px; border-radius: 8px;
+      background: #ffe08a; color: #281d06; text-decoration: none;
+    }
+    .star-link:hover {background: #ffedb8}
+    .star-link:focus-visible {outline: 3px solid #fff; outline-offset: 3px}
+
+    @media(max-width:870px) {
+      html,body {max-width:100vw;overflow-x:clip}
+      header {width:100vw;right:auto}
+      header nav a:not(.star-link) {display:none}
+      header .nav-container {width:100vw; box-sizing:border-box; padding:12px; min-height:62px}
+      header nav {position:absolute;right:12px;top:10px;gap:0}
+      header .logo {min-width:0;max-width:calc(100% - 130px)}
+      header .logo {font-size:17px;gap:4px}
+      header .star-link {padding:0 9px;font-size:13px;flex:none}
+      .hero-cta {flex-wrap:wrap}
+    }
+    @media(max-width:360px) {header .logo-icon{display:none}}
   </style>
 </head>
 
@@ -1144,7 +1166,7 @@
         <a href="#pipeline">技术管线</a>
         <a href="#sandbox">交互工作区</a>
         <a href="#developer">开发文档</a>
-        <a href="https://github.com/Guyungy/damaihelper" class="nav-btn" target="_blank">GitHub 源码</a>
+        <a href="https://github.com/Guyungy/damaihelper" target="_blank" rel="noopener noreferrer" title="打开仓库，在 GitHub 点击 Star 收藏项目" aria-label="去 GitHub 给 DamaiHelper 点 Star（新窗口）" class="star-link">☆ GitHub Star ↗</a>
       </nav>
     </div>
   </header>
@@ -1165,6 +1187,7 @@
         <a href="#sandbox" class="btn-primary">启动在线工作区</a>
         <a href="https://github.com/Guyungy/damaihelper" class="btn-secondary" target="_blank">获取开源源码</a>
       </div>
+      <p style="margin:14px 0;color:#d3d8ee;font-size:14px">觉得有用？点击右上角的 GitHub Star，再在仓库页点 ☆ Star 收藏。</p>
       <div class="hero-stats">
         <div class="stat-card-mini">
           <span class="stat-value">±0.42ms</span>

@@ -1172,7 +1172,16 @@
       background: rgba(0, 0, 0, 0.15);
       border-radius: 4px;
     }
-  </style>
+
+    .star-link, .star-link:hover {
+      font: 700 14px/1.25 system-ui,sans-serif;
+      white-space: nowrap; display:inline-flex; align-items:center;
+      min-height: 42px; padding: 0 15px; border-radius: 8px;
+      background: #ffe08a; color: #281d06; text-decoration: none;
+    }
+    .star-link:hover {background: #ffedb8}
+    .star-link:focus-visible {outline: 3px solid #fff; outline-offset: 3px}
+header{flex-wrap:wrap;gap:10px}.header-stats{flex-wrap:wrap;max-width:100%}  </style>
 </head>
 
 <body>
@@ -1191,6 +1200,7 @@
       </div>
     </div>
 
+    <a href="https://github.com/Guyungy/damaihelper" target="_blank" rel="noopener noreferrer" title="打开仓库，在 GitHub 点击 Star 收藏项目" aria-label="去 GitHub 给 DamaiHelper 点 Star（新窗口）" class="star-link">☆ GitHub Star ↗</a>
     <div class="header-stats">
       <div class="stat-badge-mini" style="border-color: var(--success); color: var(--success);">
         <span
@@ -2324,7 +2334,7 @@
   <footer>
     <p>DamaiHelper 全能抢票王 Web控制端。前端技术栈：Vanilla HTML5 & CSS3 & ES6。</p>
     <p style="margin-top:8px; color: var(--accent-cyan); font-size:12px;">© 2026 Guyungy/damaihelper. Open Source under
-      Apache-2.0 License.</p>
+      AGPL-3.0 License.</p>
   </footer>
 
   <!-- Script Logic -->
